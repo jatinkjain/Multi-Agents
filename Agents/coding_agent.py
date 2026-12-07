@@ -1,6 +1,9 @@
+import re
+
 from langchain_core.prompts import ChatPromptTemplate
 from config import llm
 from Graph.state import AgentState
+from mcp_client import check_syntax
 
 coding_prompt = ChatPromptTemplate.from_messages([
     (
@@ -32,4 +35,14 @@ def coding_agent(state:AgentState):
         "user_query":state["user_query"]
     })
 
-    return {"coding_result":response.content}
+    answer = response.content
+
+    # Find Python code inside ```python ... ``` blocks
+    code_blocks = re.findall(r"```python\n(.*?)```", answer, re.DOTALL)
+
+    # If code is found, check it using the MCP tool
+    if code_blocks:
+        result = check_syntax(code_blocks[0])
+        answer = answer + f"\n\nSyntax check (MCP tool): {result}"
+
+    return {"coding_result":answer}

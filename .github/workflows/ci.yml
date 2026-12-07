@@ -22,7 +22,7 @@ jobs:
 
       # Check Python files for syntax errors
       - name: Check Python syntax
-        run: python -m compileall app.py config.py router.py Graph Agents
+        run: python -m compileall app.py config.py router.py mcp_client.py mcp_server.py Graph Agents
 
       # Build the Docker image to make sure the Dockerfile works
       - name: Build Docker image

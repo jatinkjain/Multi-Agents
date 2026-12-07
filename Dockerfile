@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=user Agents ./Agents
 COPY --chown=user Graph ./Graph
 COPY --chown=user static ./static
-COPY --chown=user config.py router.py app.py ./
+COPY --chown=user config.py router.py app.py mcp_client.py mcp_server.py ./
 
 USER user
 
